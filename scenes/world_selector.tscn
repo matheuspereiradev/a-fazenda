@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cju7fvxqlqhus"]
+
+[ext_resource type="Script" uid="uid://cf77fkhyjs83a" path="res://scripts/world_selector.gd" id="1_6fd6r"]
+[ext_resource type="Texture2D" uid="uid://cq3qs5y2vo4hb" path="res://assets/menu-bg/botao_1.png" id="3_d2gsm"]
+
+[node name="WorldSelector" type="Control" unique_id=1676917898]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6fd6r")
+
+[node name="sky" type="ColorRect" parent="." unique_id=1226197023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38039216, 0.69803923, 0.94509804, 1)
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=787080057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="btn_world_1" type="TextureButton" parent="GridContainer" unique_id=1211691951]
+layout_mode = 2
+texture_normal = ExtResource("3_d2gsm")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://budl6v7jhxrkn"]
+
+[ext_resource type="Script" uid="uid://b60yarrlv1o1y" path="res://scripts/sprikes_trap.gd" id="1_f1pcx"]
+[ext_resource type="PackedScene" uid="uid://cfrh2feg32sq7" path="res://assets/kenney_platformer-kit/Models/FBX format/trap-spikes-large.fbx" id="2_nyeew"]
+
+[node name="sprikes_trap" type="Node3D" unique_id=1466786715]
+script = ExtResource("1_f1pcx")
+
+[node name="trap-spikes-large" parent="." unique_id=1372675262 instance=ExtResource("2_nyeew")]
+
+[node name="Timer" type="Timer" parent="." unique_id=1796555618]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

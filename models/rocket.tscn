@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://chu6y6b0eol70"]
+
+[ext_resource type="Script" uid="uid://cutrypwwacwsg" path="res://scripts/rocket.gd" id="1_fevbs"]
+[ext_resource type="PackedScene" uid="uid://4ssyun3e2fcg" path="res://assets/nave/nave.glb" id="1_hek4j"]
+[ext_resource type="Shader" uid="uid://dpml3si31h6td" path="res://shaders/fire_cartoon.gdshader" id="2_nk6fc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yylro"]
+size = Vector3(2.1265259, 1.9851074, 1.4147949)
+
+[sub_resource type="Animation" id="Animation_nk6fc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("nave:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fevbs"]
+resource_name = "go_down"
+length = 2.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("nave:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.3666667, 2.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.8, 0), Vector3(0, 1.2, 0), Vector3(0, 0.6, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7yj1y"]
+resource_name = "go_up"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("nave:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.3333334, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.6, 0), Vector3(0, 1.2, 0), Vector3(0, 1.8, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hek4j"]
+resource_name = "idle"
+length = 1.5333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("nave:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.5333333),
+"transitions": PackedFloat32Array(1, 0.61557156, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.08, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yfu7q"]
+_data = {
+&"RESET": SubResource("Animation_nk6fc"),
+&"go_down": SubResource("Animation_fevbs"),
+&"go_up": SubResource("Animation_7yj1y"),
+&"idle": SubResource("Animation_hek4j")
+}
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fevbs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hydta"]
+render_priority = 0
+shader = ExtResource("2_nk6fc")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_fevbs")
+shader_parameter/color_core = Color(1, 0.95, 0.35, 1)
+shader_parameter/color_mid = Color(1, 0.5, 0.08, 1)
+shader_parameter/color_edge = Color(0.75, 0.12, 0.05, 1)
+shader_parameter/mesh_height = 1.2
+shader_parameter/speed = 1.0000000475
+shader_parameter/displacement_strength = 0.35
+shader_parameter/bands = 4.0
+shader_parameter/fresnel_glow = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7yj1y"]
+material = SubResource("ShaderMaterial_hydta")
+top_radius = 0.0009999983
+bottom_radius = 0.351
+height = 1.4834609
+radial_segments = 12
+rings = 10
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=39034054]
+script = ExtResource("1_fevbs")
+
+[node name="nave" parent="." unique_id=1160804037 instance=ExtResource("1_hek4j")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=215596204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03353882, 0.44092202, -0.02722168)
+shape = SubResource("BoxShape3D_yylro")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=380645739]
+libraries/ = SubResource("AnimationLibrary_yfu7q")
+
+[node name="fire" type="MeshInstance3D" parent="." unique_id=1395864228]
+transform = Transform3D(-0.99999654, 0.0026636422, 0, -0.0026636422, -0.99999654, 0, 0, 0, 1, -0.01753922, 0.42304206, -0.0046516657)
+mesh = SubResource("CylinderMesh_7yj1y")

@@ -12,12 +12,15 @@ extends Node3D
 @export var rotation_speed = 120
 
 var camera_rotation:Vector3
-var zoom = 6
+var zoom = 4
 
 @onready var camera = $Camera
 
 func _ready():
-	camera_rotation = rotation_degrees # Initial rotation
+	camera_rotation = rotation_degrees
+	camera_rotation.x = -30  #altura inicial
+	camera_rotation.y = target.rotation_degrees.y + 180 #rotação inicial(costas do player)
+	rotation_degrees = camera_rotation 
 	
 
 func _physics_process(delta):

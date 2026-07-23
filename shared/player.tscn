@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cuuje2xigx0m4"]
+
+[ext_resource type="Script" uid="uid://b1y0outrqpwnt" path="res://scripts/player.gd" id="1_vm8qf"]
+[ext_resource type="PackedScene" uid="uid://bt1vfbtf0jthj" path="res://assets/kenney_mini-characters/Models/GLB format/character-male-b.glb" id="2_tr335"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yylro"]
+size = Vector3(0.48181152, 0.68362427, 0.38116455)
+
+[node name="player" type="CharacterBody3D" unique_id=2007387582 groups=["player"]]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_vm8qf")
+metadata/_edit_group_ = true
+
+[node name="character-male-b2" parent="." unique_id=1855943927 instance=ExtResource("2_tr335")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23895025, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642567711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0040893555, 0.58043224, 0.030731201)
+shape = SubResource("BoxShape3D_yylro")

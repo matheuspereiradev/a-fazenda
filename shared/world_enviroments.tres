@@ -1,0 +1,19 @@
+[gd_resource type="Environment" format=3 uid="uid://cu0luf2hm3gk"]
+
+[ext_resource type="Texture2D" uid="uid://b2ly7sqm7cvxu" path="res://assets/kenney_skyboxes/Skyboxes/skybox-day.png" id="1_wtg0b"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_em7uk"]
+panorama = ExtResource("1_wtg0b")
+
+[sub_resource type="Sky" id="Sky_0p25x"]
+sky_material = SubResource("PanoramaSkyMaterial_em7uk")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_0p25x")
+ssao_enabled = true
+ssil_enabled = true
+adjustment_enabled = true
+adjustment_brightness = 0.92
+adjustment_contrast = 0.95
+adjustment_saturation = 1.25

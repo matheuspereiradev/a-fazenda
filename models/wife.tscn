@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://7ogj4adcfiwm"]
+
+[ext_resource type="Script" uid="uid://4ilwwnhqw4ta" path="res://scripts/wife.gd" id="1_exl86"]
+[ext_resource type="PackedScene" uid="uid://b48f5m14mal68" path="res://assets/kenney_mini-characters/Models/GLB format/character-female-c.glb" id="1_ig4kk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yylro"]
+size = Vector3(0.21243286, 0.59484863, 0.35168457)
+
+[node name="wife" type="StaticBody3D" unique_id=1428821140]
+script = ExtResource("1_exl86")
+
+[node name="character-female-c2" parent="." unique_id=1141078320 instance=ExtResource("1_ig4kk")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=394675564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017868042, 0.31451416, -0.0038452148)
+shape = SubResource("BoxShape3D_yylro")

@@ -3,14 +3,14 @@ extends CharacterBody3D
 @export var view: Node3D
 
 @onready var animator = $"character-male-b2/AnimationPlayer"
+@onready var start_position = global_transform.origin
 
-const SPEED = 150
-const JUMP_VELOCITY = 5
+@export var SPEED = 150
+@export var JUMP_VELOCITY = 5
 
 var gravity = 0
 var movement_velocity:Vector3
 var rotation_direct: float
-
 
 func _physics_process(delta: float) -> void:
 	handle_input(delta)
@@ -61,3 +61,6 @@ func handle_animations():
 			animator.play("jump",0.3)
 		else:
 			animator.play("fall",0.3)
+
+func respawn():
+	transform.origin = start_position

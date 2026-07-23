@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://deuu1g1w5ggw4"]
+
+[ext_resource type="Environment" uid="uid://cu0luf2hm3gk" path="res://shared/world_enviroments.tres" id="2_3vcba"]
+[ext_resource type="Script" uid="uid://08cx46l7uno" path="res://scripts/camera_pivot.gd" id="3_75436"]
+[ext_resource type="PackedScene" uid="uid://cuuje2xigx0m4" path="res://shared/player.tscn" id="4_738sm"]
+[ext_resource type="MeshLibrary" uid="uid://btnsnf45iivl7" path="res://library/mesh_library.tres" id="5_7gv1a"]
+[ext_resource type="PackedScene" uid="uid://budl6v7jhxrkn" path="res://models/sprikes_trap.tscn" id="6_fm5w7"]
+[ext_resource type="PackedScene" uid="uid://chu6y6b0eol70" path="res://models/rocket.tscn" id="7_nvr5m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjpqf"]
+albedo_color = Color(0.7411765, 0.41960785, 0.13725491, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yylro"]
+material = SubResource("StandardMaterial3D_kjpqf")
+size = Vector2(30, 30)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jjgid"]
+data = PackedVector3Array(15, 0, 15, -15, 0, 15, 15, 0, -15, -15, 0, 15, -15, 0, -15, 15, 0, -15)
+
+[node name="world01" type="Node3D" unique_id=1519004600]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=966611815]
+environment = ExtResource("2_3vcba")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1903980058]
+transform = Transform3D(0.8716127, 0.44814712, -0.19863407, -0.17907086, 0.66830146, 0.7220158, 0.45631674, -0.59374857, 0.6627501, -43.248413, 4.161441, 13.786123)
+light_color = Color(0.9953168, 0.9999998, 0.66132367, 1)
+shadow_enabled = true
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1753328399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7752061, 2)
+mesh = SubResource("PlaneMesh_yylro")
+metadata/_edit_group_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor" unique_id=1247218200]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D" unique_id=502692273]
+shape = SubResource("ConcavePolygonShape3D_jjgid")
+
+[node name="camera_pivot" type="Node3D" parent="." unique_id=1736586424 node_paths=PackedStringArray("target")]
+script = ExtResource("3_75436")
+target = NodePath("../player")
+metadata/_edit_group_ = true
+
+[node name="Camera" type="Camera3D" parent="camera_pivot" unique_id=1976274962]
+
+[node name="player" parent="." unique_id=2007387582 node_paths=PackedStringArray("view") instance=ExtResource("4_738sm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.925299, 0.669357, -3.557435)
+view = NodePath("../camera_pivot")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=336940858]
+mesh_library = ExtResource("5_7gv1a")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(-4, 0, 5, -3, 0, 5, -2, 0, 5, -1, 0, 5, -4, 65534, 5, -3, 65534, 5, -2, 65534, 5, -1, 65534, 5, -1, 65532, 5, -4, 65532, 5, -3, 65532, 5, -2, 65532, 5)
+}
+metadata/_editor_floor_ = Vector3(0, -1, 0)
+
+[node name="rocket" parent="." unique_id=39034054 instance=ExtResource("7_nvr5m")]
+transform = Transform3D(-0.99974674, 0, -0.022505617, 0, 1, 0, 0.022505617, 0, -0.99974674, -3.5177288, 1.1359417, -0.59041786)
+
+[node name="sprikes_trap" parent="." unique_id=1466786715 instance=ExtResource("6_fm5w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6691318, 0.5, -1.9865146)
