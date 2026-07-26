@@ -11,11 +11,14 @@ extends CharacterBody3D
 var gravity = 0
 var movement_velocity:Vector3
 var rotation_direct: float
+var is_knockback := false
 
 func _physics_process(delta: float) -> void:
-	handle_input(delta)
+	if !is_knockback:
+		handle_input(delta)
+		
 	apply_gravity(delta)
-	jump(delta)
+	jump()
 	handle_animations()
 	var applied_velocity: Vector3
 	
@@ -29,7 +32,7 @@ func apply_gravity(delta):
 	if not is_on_floor():
 		gravity += 20 * delta
 
-func jump(delta):
+func jump():
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		gravity = -JUMP_VELOCITY
 		
@@ -64,3 +67,23 @@ func handle_animations():
 
 func respawn():
 	transform.origin = start_position
+
+func knockback(impact: Vector3, force: Vector3):
+	force.y = abs(force.y)
+	velocity = force.limit_length(15.0)
+	is_knockback = true
+	await get_tree().create_timer(0.3).timeout
+	is_knockback = false
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	handle_collision(body)
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	handle_collision(area)
+
+func handle_collision(damage: Node3D):
+	var body_collision = (damage.global_position - global_position)
+	var force = -body_collision
+	force *= 10.0
+	gravity = -5
+	knockback(body_collision, force)

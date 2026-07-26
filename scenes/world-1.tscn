@@ -32,6 +32,8 @@ metadata/_edit_group_ = true
 [node name="player" parent="." unique_id=2007387582 node_paths=PackedStringArray("view") instance=ExtResource("3_x4b7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.925299, 0.669357, -1.3142724)
 view = NodePath("../camera_pivot")
+SPEED = 200
+JUMP_VELOCITY = 7
 
 [node name="GridMap" type="GridMap" parent="." unique_id=336940858]
 mesh_library = ExtResource("4_irhpv")

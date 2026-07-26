@@ -1,10 +1,15 @@
 extends Node3D
 
-var active = false
-@onready var trap_spikes_large: AnimationPlayer = $"trap-spikes-large/AnimationPlayer"
+
+@onready var hurt_area: Area3D = $hurt_area
+@onready var trap_spikes: AnimationPlayer = $"sprike/trap-spikes/AnimationPlayer"
+
+var active = true
 
 func _on_timer_timeout() -> void:
-
-	trap_spikes_large.play("show-hide")
 	active = not active
-	#area_espinhos.set_deferred("monitorable", active)
+	hurt_area.set_deferred("monitorable", active)
+	if active:
+		trap_spikes.play("show")
+	else:
+		trap_spikes.play("hide")

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://chu6y6b0eol70" path="res://models/rocket.tscn" id="8_t855c"]
 [ext_resource type="PackedScene" uid="uid://cju7fvxqlqhus" path="res://scenes/world_selector.tscn" id="9_t855c"]
 [ext_resource type="Script" uid="uid://cjsnejq5rqvuc" path="res://scripts/death_area.gd" id="10_lakm8"]
+[ext_resource type="PackedScene" uid="uid://budl6v7jhxrkn" path="res://models/sprikes_trap.tscn" id="11_1038h"]
+[ext_resource type="PackedScene" uid="uid://p5thtrk34or6" path="res://models/trap_on_foot.tscn" id="12_phtf0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjpqf"]
 albedo_color = Color(0.7411765, 0.41960785, 0.13725491, 1)
@@ -44,6 +46,7 @@ shadow_enabled = true
 
 [node name="floor" type="MeshInstance3D" parent="." unique_id=1753328399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7752061, 2)
+visible = false
 mesh = SubResource("PlaneMesh_yylro")
 metadata/_edit_group_ = true
 
@@ -60,7 +63,7 @@ metadata/_edit_group_ = true
 [node name="Camera" type="Camera3D" parent="camera_pivot" unique_id=1976274962]
 current = true
 
-[node name="player" parent="." unique_id=2007387582 node_paths=PackedStringArray("view") groups=["player"] instance=ExtResource("4_6buwl")]
+[node name="player" parent="." unique_id=2007387582 node_paths=PackedStringArray("view") instance=ExtResource("4_6buwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.925299, 0.669357, -3.557435)
 view = NodePath("../camera_pivot")
 
@@ -125,6 +128,12 @@ script = ExtResource("10_lakm8")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="death_area" unique_id=2033598853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0439072, 0.56569695, 2.374752)
 shape = SubResource("BoxShape3D_hydta")
+
+[node name="sprikes_trap" parent="." unique_id=1466786715 instance=ExtResource("11_1038h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.158604, 0.5, 0.9832864)
+
+[node name="TrapOnFoot" parent="." unique_id=1846424390 instance=ExtResource("12_phtf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1727319, 0.41942477, 0.7118335)
 
 [connection signal="body_entered" from="area_rocket" to="." method="_on_area_rocket_body_entered"]
 [connection signal="body_exited" from="area_rocket" to="." method="_on_area_rocket_body_exited"]

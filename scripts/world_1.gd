@@ -7,8 +7,6 @@ extends Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	animation_entry()
-	player.JUMP_VELOCITY = 7
-	player.SPEED = 200
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

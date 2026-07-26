@@ -1,14 +1,35 @@
 [gd_scene format=3 uid="uid://budl6v7jhxrkn"]
 
 [ext_resource type="Script" uid="uid://b60yarrlv1o1y" path="res://scripts/sprikes_trap.gd" id="1_f1pcx"]
-[ext_resource type="PackedScene" uid="uid://cfrh2feg32sq7" path="res://assets/kenney_platformer-kit/Models/FBX format/trap-spikes-large.fbx" id="2_nyeew"]
+[ext_resource type="PackedScene" uid="uid://cbs218hnhiamf" path="res://assets/kenney_platformer-kit/Models/FBX format/trap-spikes.fbx" id="2_f1pcx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8o1d"]
+size = Vector3(0.7498169, 0.10394287, 0.75891113)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f6saj"]
+size = Vector3(0.61694336, 0.14868164, 0.5282593)
 
 [node name="sprikes_trap" type="Node3D" unique_id=1466786715]
 script = ExtResource("1_f1pcx")
 
-[node name="trap-spikes-large" parent="." unique_id=1372675262 instance=ExtResource("2_nyeew")]
+[node name="sprike" type="StaticBody3D" parent="." unique_id=1068770146]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sprike" unique_id=470041104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016784668, 0.06314087, 0.0067749023)
+shape = SubResource("BoxShape3D_p8o1d")
+disabled = true
+
+[node name="trap-spikes" parent="sprike" unique_id=978699543 instance=ExtResource("2_f1pcx")]
 
 [node name="Timer" type="Timer" parent="." unique_id=1796555618]
 autostart = true
+
+[node name="hurt_area" type="Area3D" parent="." unique_id=56803093]
+collision_layer = 4
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hurt_area" unique_id=2053652467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006713867, 0.1842041, 0.05117798)
+shape = SubResource("BoxShape3D_f6saj")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
