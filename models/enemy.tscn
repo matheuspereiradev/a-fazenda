@@ -8,6 +8,8 @@ height = 0.83203125
 radius = 0.30859375
 
 [node name="enemy" type="CharacterBody3D" unique_id=167996466]
+collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_8nfxs")
 
 [node name="character-ooli" parent="." unique_id=1343030178 instance=ExtResource("1_yfoul")]

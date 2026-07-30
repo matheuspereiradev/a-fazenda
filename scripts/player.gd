@@ -76,7 +76,7 @@ func knockback(impact: Vector3, force: Vector3):
 	is_knockback = false
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	handle_collision(body)
+	pass #handle_collision(body)
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	handle_collision(area)

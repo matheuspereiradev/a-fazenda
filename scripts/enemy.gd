@@ -1,32 +1,34 @@
 extends CharacterBody3D
 
-## Inimigo com movimentação autônoma: patrulha aleatória ao redor do ponto
-## onde ele nasceu (spawn_position), usando NavigationAgent3D.
-## Requer uma cena com NavigationRegion3D + NavigationMesh já "baked".
+const CHASE_RANGE: float = 5.0
+const ATTACK_RANGE: float = 1.5
 
 @export var speed: float = 4.0
 @export var gravity: float = 9.8
 @export var rotation_speed: float = 8.0
 @export var wait_time_at_point: float = 1.5
 
-## Raio máximo (em metros) ao redor do ponto de nascimento que o inimigo
-## pode explorar durante a patrulha.
 @export var patrol_radius: float = 6.0
 
-## Quantas tentativas fazer para achar um ponto válido na NavigationMesh
-## antes de desistir naquele ciclo.
 @export var max_point_attempts: int = 10
 
 @onready var nav_agent: NavigationAgent3D = $nav_agent
 @onready var wait_timer: Timer = $WaitTimer
+@onready var character_ooli: AnimationPlayer = $"character-ooli/AnimationPlayer"
 
+
+enum State { PATROL, CHASE }
 
 var spawn_position: Vector3
 var is_waiting: bool = false
+var current_state: State = State.PATROL
+
+## Selecione aqui o alvo (ex: o Player) diretamente no Inspector,
+## arrastando o nó CharacterBody3D da árvore da cena.
+@export var target: CharacterBody3D = null
 
 
 func _ready() -> void:
-	# Guarda a posição inicial (nascimento) como centro da patrulha
 	spawn_position = global_position
 
 	# Configura o timer de espera entre pontos, caso não exista na cena
@@ -37,8 +39,15 @@ func _ready() -> void:
 	if not wait_timer.timeout.is_connected(_on_wait_timer_timeout):
 		wait_timer.timeout.connect(_on_wait_timer_timeout)
 
-	# Aguarda um frame para garantir que a NavigationMesh já está pronta
-	call_deferred("_pick_new_patrol_point")
+	# O mapa de navegação só fica pronto para consulta após sincronizar
+	# no servidor de física. O sinal 'map_changed' dispara para QUALQUER
+	# mapa que sincronize, então usamos um loop para garantir que é
+	# especificamente o NOSSO mapa (nav_map) que já terminou a sincronização.
+	var nav_map: RID = nav_agent.get_navigation_map()
+	while NavigationServer3D.map_get_iteration_id(nav_map) == 0:
+		await NavigationServer3D.map_changed
+
+	_pick_new_patrol_point()
 
 
 func _physics_process(delta: float) -> void:
@@ -48,16 +57,38 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
-	if is_waiting:
-		velocity.x = 0.0
-		velocity.z = 0.0
-		move_and_slide()
+	_update_state()
+
+	if current_state == State.CHASE:
+		_process_chase(delta)
+	else:
+		_process_patrol(delta)
+
+
+## Decide se deve perseguir com base na distância até o alvo.
+func _update_state() -> void:
+	if not target:
+		current_state = State.PATROL
 		return
 
+	var distance_to_target: float = global_position.distance_to(target.global_position)
+
+	if distance_to_target <= ATTACK_RANGE:
+		character_ooli.play("die")
+		current_state = State.CHASE
+	elif distance_to_target <= CHASE_RANGE:
+		current_state = State.CHASE
+	else:
+		current_state = State.PATROL
+
+
+func _process_chase(delta: float) -> void:
+	nav_agent.target_position = target.global_position
+
 	if nav_agent.is_navigation_finished():
-		_start_waiting()
 		velocity.x = 0.0
 		velocity.z = 0.0
+		character_ooli.play("idle")
 		move_and_slide()
 		return
 
@@ -68,6 +99,39 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
+	
+	character_ooli.play("walk")
+
+	_rotate_towards_direction(direction, delta)
+
+	move_and_slide()
+
+
+func _process_patrol(delta: float) -> void:
+	if is_waiting:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		character_ooli.play("idle")
+		move_and_slide()
+		return
+
+	if nav_agent.is_navigation_finished():
+		_start_waiting()
+		velocity.x = 0.0
+		velocity.z = 0.0
+		character_ooli.play("idle")
+		move_and_slide()
+		return
+
+	var next_path_position: Vector3 = nav_agent.get_next_path_position()
+	var direction: Vector3 = (next_path_position - global_position)
+	direction.y = 0.0
+	direction = direction.normalized()
+
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+
+	character_ooli.play("walk")
 
 	_rotate_towards_direction(direction, delta)
 
