@@ -1,16 +1,24 @@
-[gd_scene format=3 uid="uid://bsync11xjqg8t"]
+[gd_scene format=3 uid="uid://de6r5nayb80rn"]
 
+[ext_resource type="Script" uid="uid://dlc5ijgy2fhda" path="res://scripts/enemy.gd" id="1_8nfxs"]
 [ext_resource type="PackedScene" uid="uid://dvloxpqdq6m5k" path="res://assets/kenney_platformer-kit/Models/FBX format/character-ooli.fbx" id="1_yfoul"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6saj"]
-radius = 0.31982422
-height = 0.63964844
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yfoul"]
+height = 0.83203125
+radius = 0.30859375
 
-[node name="enemy" type="RigidBody3D" unique_id=418178987]
+[node name="enemy" type="CharacterBody3D" unique_id=167996466]
+script = ExtResource("1_8nfxs")
 
-[node name="character-ooli" parent="." unique_id=1794181508 instance=ExtResource("1_yfoul")]
+[node name="character-ooli" parent="." unique_id=1343030178 instance=ExtResource("1_yfoul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=628686350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5630493, 0)
-shape = SubResource("CapsuleShape3D_f6saj")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130366082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73687744, 0)
+shape = SubResource("CylinderShape3D_yfoul")
+
+[node name="nav_agent" type="NavigationAgent3D" parent="." unique_id=1841854909]
+
+[node name="WaitTimer" type="Timer" parent="." unique_id=117060351]
+
+[connection signal="timeout" from="WaitTimer" to="." method="_on_wait_timer_timeout"]
