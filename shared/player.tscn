@@ -12,9 +12,6 @@ collision_mask = 7
 script = ExtResource("1_vm8qf")
 metadata/_edit_group_ = true
 
-[node name="character-male-b2" parent="." unique_id=1855943927 instance=ExtResource("2_tr335")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23895025, 0)
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642567711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00077819824, 0.583608, 0.021865845)
 shape = SubResource("BoxShape3D_yylro")
@@ -26,6 +23,9 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=223086759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006427765, 0.5892175, 0.022914886)
 shape = SubResource("BoxShape3D_yylro")
+
+[node name="character-male-b2" parent="." unique_id=1831614835 instance=ExtResource("2_tr335")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0)
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -18,37 +18,27 @@ var zoom = 4
 
 func _ready():
 	camera_rotation = rotation_degrees
-	camera_rotation.x = -30  #altura inicial
-	camera_rotation.y = target.rotation_degrees.y + 180 #rotação inicial(costas do player)
+	camera_rotation.x = -30  #altura inicial (inclinação)
+	camera_rotation.y = target.rotation_degrees.y + 180 #sempre nas costas do player
 	rotation_degrees = camera_rotation 
 	
 
 func _physics_process(delta):
 	
-	# Set position and rotation to targets
-	
 	self.position = self.position.lerp(target.position, delta * 4)
-	rotation_degrees = rotation_degrees.lerp(camera_rotation, delta * 6)
+	camera_rotation.y = target.rotation_degrees.y + 180
+	rotation.x = lerp_angle(rotation.x, deg_to_rad(camera_rotation.x), delta * 6)
+	rotation.y = lerp_angle(rotation.y, deg_to_rad(camera_rotation.y), delta * 6)
 	
 	camera.position = camera.position.lerp(Vector3(0, 0, zoom), 8 * delta)
 	
 	handle_input(delta)
 
-# Handle input
-
 func handle_input(delta):
 	
-	# Rotation
-	
-	var input := Vector3.ZERO
-	
-	input.y = Input.get_axis("camera_left", "camera_right")
-	input.x = Input.get_axis("camera_up", "camera_down")
-	
-	camera_rotation += input.limit_length(1.0) * rotation_speed * delta
+	var pitch := Input.get_axis("camera_up", "camera_down")
+	camera_rotation.x += pitch * rotation_speed * delta
 	camera_rotation.x = clamp(camera_rotation.x, -80, -10)
-	
-	# Zooming
 	
 	zoom += Input.get_axis("zoom_in", "zoom_out") * zoom_speed * delta
 	zoom = clamp(zoom, zoom_maximum, zoom_minimum)

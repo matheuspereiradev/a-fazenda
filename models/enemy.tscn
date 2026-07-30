@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bsync11xjqg8t"]
+
+[ext_resource type="PackedScene" uid="uid://dvloxpqdq6m5k" path="res://assets/kenney_platformer-kit/Models/FBX format/character-ooli.fbx" id="1_yfoul"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6saj"]
+radius = 0.31982422
+height = 0.63964844
+
+[node name="enemy" type="RigidBody3D" unique_id=418178987]
+
+[node name="character-ooli" parent="." unique_id=1794181508 instance=ExtResource("1_yfoul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=628686350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5630493, 0)
+shape = SubResource("CapsuleShape3D_f6saj")
